@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Referral Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="login-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" fill="#4F46E5" />
+                        <path d="M15 20L18 23L25 16" stroke="white" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                    <h1>Referral Hub</h1>
+                </div>
+                <p class="tagline">Hire faster through trusted referrals</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" value="arjun@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" value="password123" required>
+                </div>
+                <button type="submit" class="btn-primary" id="authButton">Sign In</button>
+                <p class="toggle-auth">
+                    <span id="toggleText">Don't have an account?</span>
+                    <a href="#" id="toggleAuth">Sign Up</a>
+                </p>
+                <p class="hint" id="demoHint">Demo: arjun@example.com / password123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="18" fill="white" />
+                            <path d="M15 20L18 23L25 16" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                        <span>Referral Hub</span>
+                    </div>
+                    <nav class="nav">
+                        <a href="#" class="nav-link active">Jobs</a>
+                        <a href="#" class="nav-link">My Referrals</a>
+                        <a href="#" class="nav-link">Leaderboard</a>
+                        <a href="#" class="nav-link">Recruiter</a>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <div class="user-score">
+                        <span class="points" id="userPoints">0 pts</span>
+                        <span class="level" id="userLevel">Bronze</span>
+                    </div>
+                    <div class="user-menu">
+                        <span id="userName">User</span>
+                        <button id="logoutBtn" class="btn-text">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalReferrals">0</div>
+                            <div class="stat-label">Total Referrals</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalEarnings">₹0</div>
+                            <div class="stat-label">Potential Earnings</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="successRate">0%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="streak">0</div>
+                            <div class="stat-label">Week Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Listings -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Open Positions</h2>
+                        <p>Find the perfect match from your network</p>
+                    </div>
+                    <div id="jobsList" class="jobs-grid"></div>
+                </section>
+
+                <!-- My Referrals Section -->
+                <section class="section" id="myReferralsSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>My Referrals</h2>
+                        <p>Track your referrals and their status</p>
+                    </div>
+                    <div id="referralsList" class="referrals-list"></div>
+                </section>
+
+                <!-- Create Nudge Section -->
+                <section class="section" id="createNudgeSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>✨ Create Custom Nudge</h2>
+                        <p>Create a personalized nudge to help you remember potential candidates</p>
+                    </div>
+                    <div class="create-nudge-form">
+                        <div class="form-card">
+                            <div class="form-group">
+                                <label>Nudge Title</label>
+                                <input type="text" id="nudgeTitle" placeholder="e.g., Former Flipkart Colleagues"
+                                    class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Memory Trigger Question</label>
+                                <input type="text" id="nudgeQuestion"
+                                    placeholder="e.g., Who did you work with at Flipkart?" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Context / Details</label>
+                                <textarea id="nudgeContext" placeholder="Add context to help trigger your memory..."
+                                    class="form-textarea" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>LinkedIn Profile (Optional)</label>
+                                <input type="url" id="nudgeLinkedIn" placeholder="https://linkedin.com/in/username"
+                                    class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Tags (comma separated)</label>
+                                <input type="text" id="nudgeTags" placeholder="e.g., Flipkart, Backend, 2019-2021"
+                                    class="form-input">
+                            </div>
+                            <button class="btn-primary" onclick="saveCustomNudge()" style="width: 100%; padding: 14px;">
+                                💾 Save Nudge
+                            </button>
+                        </div>
+                        <div class="nudge-preview">
+                            <h3>Preview</h3>
+                            <div class="nudge-card" id="nudgePreview">
+                                <div class="nudge-icon">✨</div>
+                                <span class="nudge-type">custom nudge</span>
+                                <p class="nudge-question" id="previewQuestion">Your question will appear here...</p>
+                                <p class="nudge-context" id="previewContext">Context will appear here...</p>
+                                <div class="memory-triggers" id="previewTags" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="saved-nudges" id="savedNudges" style="margin-top: 40px;">
+                        <h3>Your Custom Nudges</h3>
+                        <div id="customNudgesList"></div>
+                    </div>
+                </section>
+
+                <!-- Leaderboard Section -->
+                <section class="section" id="leaderboardSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>🏆 Leaderboard</h2>
+                        <p>Top referrers this month</p>
+                    </div>
+                    <div id="leaderboardList" class="leaderboard-list"></div>
+                </section>
+
+                <!-- Recruiter Dashboard -->
+                <section class="section" id="recruiterSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>👔 Recruiter Dashboard</h2>
+                        <p>Manage all referrals and update candidate status</p>
+                    </div>
+                    <div class="recruiter-filters">
+                        <button class="filter-btn active" data-status="all">All</button>
+                        <button class="filter-btn" data-status="pending">Pending</button>
+                        <button class="filter-btn" data-status="contacted">Contacted</button>
+                        <button class="filter-btn" data-status="interviewing">Interviewing</button>
+                        <button class="filter-btn" data-status="hired">Hired</button>
+                        <button class="filter-btn" data-status="rejected">Rejected</button>
+                    </div>
+                    <div id="recruiterReferralsList" class="referrals-list"></div>
+                </section>
+
+                <!-- Job Details & Nudges (Hidden initially) -->
+                <div id="jobDetails" class="job-details-container" style="display: none;">
+                    <div class="job-details-grid">
+                        <!-- Left: Job Details -->
+                        <div class="job-detail-card">
+                            <div class="job-header">
+                                <div class="company-logo">
+                                    <span id="companyInitial">S</span>
+                                </div>
+                                <div class="job-title-section">
+                                    <h2 id="jobTitle">Job Title</h2>
+                                    <p id="jobCompany" class="company-name">Company</p>
+                                </div>
+                            </div>
+
+                            <div class="job-meta">
+                                <span id="jobLocation">📍 Location</span>
+                                <span id="jobSalary">💰 Salary</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+
+                            <div class="job-section">
+                                <h3>About the Role</h3>
+                                <p id="jobDescription"></p>
+                            </div>
+
+                            <div class="job-section">
+                                <h3>Requirements</h3>
+                                <ul id="jobRequirements"></ul>
+                            </div>
+
+                            <div class="job-section">
+                                <h3>Skills Required</h3>
+                                <div id="jobSkills" class="skills-container"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Smart Nudges -->
+                        <div class="nudges-panel">
+                            <div class="nudges-header">
+                                <h3>💡 Smart Nudges</h3>
+                                <p>Who from your network could be perfect for this role?</p>
+                            </div>
+                            <div id="nudgesContainer"></div>
+                            <div id="profilePrompt" class="profile-prompt" style="display: none;">
+                                <p>🌟 <strong>Get Better Nudges!</strong></p>
+                                <p>Add your work history and skills to get personalized nudge suggestions.</p>
+                                <button class="btn-primary"
+                                    onclick="alert('Profile setup coming soon! For now, use the generic nudges above.')">Setup
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="recruiter.js"></script>
+    <script src="custom-nudges.js"></script>
+</body>
+
+</html>
